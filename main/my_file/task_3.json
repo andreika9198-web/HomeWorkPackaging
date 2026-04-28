@@ -1,0 +1,13 @@
+{
+  "name": "Лужники",
+  "location": "Москва",
+  "capacity": 81000,
+  "ClassName": "Stadium",
+  "methods": {
+    "property_name": "Лужники",
+    "property_obj.location": "Москва",
+    "property_obj.capacity": 81000,
+    "print_info_stadium": "Стадион Лужники, расположен в Москва, вместимость: 81000 человек",
+    "open_stadium": "Стадион Лужники открыт для посещения!"
+  }
+}
