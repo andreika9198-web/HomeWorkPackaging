@@ -1,0 +1,13 @@
+{
+  "_model": "Toyota Camry",
+  "_engine": "Бензиновый",
+  "_capacity": 2.5,
+  "ClassName": "Car",
+  "methods": {
+    "property_model": "Toyota Camry",
+    "property_obj.engine": "Бензиновый",
+    "property_obj.capacity": 2.5,
+    "print_info_car": "Автомобиль Toyota Camry, двигателем Бензиновый  и объемом двигателя 2.5",
+    "start_engine": "Двигатель Бензиновый автомобиля Toyota Camry запущен!"
+  }
+}
