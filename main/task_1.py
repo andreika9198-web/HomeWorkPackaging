@@ -68,15 +68,24 @@ if __name__ == '__main__':
         json.dump(my_car, fh, default=Car.car_to_json, ensure_ascii=False, indent=2)
 
     # Восстанавливаем — передаём файловый объект!
-    with open(r'my_file\task_1.json', 'r', encoding='utf-8') as fh:
-        my_car_restored = Car.from_json(fh)  # ← без .read()!
-    print(my_car_restored.print_info_car())
+    try:
+        with open(r'my_file\task_1.json', 'r', encoding='utf-8') as fh:
+            my_car_restored = Car.from_json(fh)
+    except FileNotFoundError:
+        print('Файл не найден!')
+    else:
+        print(my_car_restored.print_info_car())
 
     with open(r'my_file\task_1.txt', 'wb') as file:
         pickle.dump(my_car, file, protocol = pickle.DEFAULT_PROTOCOL)
 
-    with open(r'my_file\task_1.txt', 'rb') as file:
-        my_file = pickle.load(file)
+    try:
+        with open(r'my_file\task_1.txt', 'rb') as file:
+            my_file = pickle.load(file)
+
+    except FileNotFoundError:
+        print('Файл не найден!')
+    else:
         print(my_file.print_info_car())
 
     # pickled_data = pickle.dumps(my_car, protocol = pickle.DEFAULT_PROTOCOL)

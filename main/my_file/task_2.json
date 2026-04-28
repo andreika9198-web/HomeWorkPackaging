@@ -1,0 +1,13 @@
+{
+  "title": "Война и мир",
+  "author": "Лев Толстой",
+  "pages": 1300,
+  "ClassName": "Book",
+  "methods": {
+    "property_title": "Война и мир",
+    "property_obj.author": "Лев Толстой",
+    "property_obj.pages": 1300,
+    "print_info_book": "Книга Война и мир, автор Лев Толстой, количество страниц: 1300",
+    "open_book": "Книга Война и мир открыта на первой странице!"
+  }
+}
