@@ -38,6 +38,8 @@ class Book:
     def from_json(cls, file):
         """
         Восстанавливает объект Book из JSON файла
+        :return:
+            Возвращаем файловый объект или None
         """
 
         try:
@@ -118,16 +120,16 @@ class FileManager:
 
     def load_file_json(self):
         """
-        Метод восстановления файлового объекта!
+        Метод для чтения файлового объекта!
         :return:
-            Возвращаем файловый объект или False
+            Возвращаем файловый объект или None
         """
         try:
             with open(self.file_json, 'r', encoding='utf-8') as fh:
                 my_book_restored = Book.from_json(fh)
         except FileNotFoundError:
             print('Файл не найден')
-            return False
+            return None
         else:
             return my_book_restored
 
@@ -177,14 +179,14 @@ if __name__ == '__main__':
     #Cериализуем объект Python и записываем его в файл в формате JSON
     my_file_manager.dump_file_json(my_book, BookEncoder)
 
-    #Востанавливаем файловый объект
+    #Восстанавливаем файловый объект
     my_book_file_1 = my_file_manager.load_file_json()
     if my_book_file_1:
         print(my_book_file_1.print_info_book())
     else:
         print('Не удалось загрузить книгу из JSON')
 
-    # #Сериализуем объект Python в бинарный файл
+    #Сериализуем объект Python в бинарный файл
     my_file_manager.dump_file_pickle(my_book)
     # Восстанавливаем объект Python из бинарного файла (десериализация)
     my_book_file_2 = my_file_manager.load_file_pickle()
